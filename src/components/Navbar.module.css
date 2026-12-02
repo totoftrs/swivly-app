@@ -1,0 +1,55 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333333;
+}
+
+.links {
+    display: flex;
+    gap: 4px;
+}
+
+.links a {
+    padding: 11px 27px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #737373;
+    text-decoration: none;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.links a:hover {
+    color: #633CFF;
+}
+
+.active {
+    background-color: #EFEBFF;
+    color: #633CFF !important;
+}
+
+.previewButton {
+    padding: 11px 27px;
+    border-radius: 8px;
+    border: 1px solid #633CFF;
+    color: #633CFF;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.previewButton:hover {
+    background-color: #633CFF;
+    color: #ffffff;
+}

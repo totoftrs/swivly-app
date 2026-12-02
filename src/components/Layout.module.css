@@ -1,0 +1,11 @@
+.wrapper {
+    min-height: 100vh;
+    background-color: #FAFAFA;
+    padding: 24px;
+}
+
+.content {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+}
