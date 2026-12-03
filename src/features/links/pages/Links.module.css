@@ -35,10 +35,10 @@
 .addButton {
     width: 100%;
     padding: 11px 27px;
-    border: 1px solid #633CFF;
+    border: 1px solid #10B981;
     border-radius: 8px;
     background-color: transparent;
-    color: #633CFF;
+    color: #10B981;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
@@ -47,7 +47,7 @@
 }
 
 .addButton:hover {
-    background-color: #EFEBFF;
+    background-color: #D1FAE5;
 }
 
 .saveButton {
@@ -56,7 +56,7 @@
     padding: 11px 27px;
     border: none;
     border-radius: 8px;
-    background-color: #633CFF;
+    background-color: #10B981;
     color: #ffffff;
     font-size: 16px;
     font-weight: 600;
@@ -65,5 +65,21 @@
 }
 
 .saveButton:hover {
-    background-color: #BEADFF;
+    background-color: #6EE7B7;
+}
+
+@media (max-width: 1024px) {
+    .wrapper {
+        padding: 24px 16px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .saveButton {
+        width: 100%;
+    }
 }

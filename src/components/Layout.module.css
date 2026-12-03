@@ -9,3 +9,9 @@
     gap: 24px;
     margin-top: 24px;
 }
+
+@media (max-width: 1024px) {
+    .wrapper {
+        padding: 16px;
+    }
+}

@@ -6,23 +6,30 @@ import { ProtectedRoute } from './components/ProtectedRoute'
 import { Layout } from './components/Layout'
 import { Links } from './features/links/pages/Links'
 import { ProfileDetails } from './features/profile/pages/ProfileDetails'
+import { Preview } from './features/preview/pages/Preview'
+import { LinksProvider } from './features/links/context/LinksContext'
+import { ProfileProvider } from './features/profile/context/ProfileContext'
 
 function App() {
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<ProtectedRoute />}>
-          <Route element={<Layout />} >
-            <Route path='/' element={<Navigate to={'/links'} />} />
-            <Route path='/links' element={<Links />}/>
-            <Route path='/profile-details' element={<ProfileDetails />} />
-            <Route path='/preview' />
-          </Route>
-        </Route>
-        <Route path='/login' element={<Login />} />
-        <Route path='/register' element={<CreateAccount />} />
-      </Routes>
+      <LinksProvider>
+        <ProfileProvider>
+          <Routes>
+            <Route element={<ProtectedRoute />}>
+              <Route path='/preview' element={<Preview />} />
+              <Route element={<Layout />}>
+                <Route path='/' element={<Navigate to={'/links'} />} />
+                <Route path='/links' element={<Links />} />
+                <Route path='/profile-details' element={<ProfileDetails />} />
+              </Route>
+            </Route>
+            <Route path='/login' element={<Login />} />
+            <Route path='/register' element={<CreateAccount />} />
+          </Routes>
+        </ProfileProvider>
+      </LinksProvider>
     </BrowserRouter>
   )
 }

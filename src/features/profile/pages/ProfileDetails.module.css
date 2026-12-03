@@ -45,7 +45,7 @@
     width: 193px;
     height: 193px;
     border-radius: 12px;
-    background-color: #EFEBFF;
+    background-color: #D1FAE5;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -63,10 +63,14 @@
     cursor: pointer;
 }
 
+.pictureUpload img {
+    color: #10B981;
+}
+
 .pictureUploadText {
     font-size: 16px;
     font-weight: 600;
-    color: #633CFF;
+    color: #10B981;
 }
 
 .pictureHint {
@@ -108,8 +112,8 @@
 }
 
 .fieldInput:focus {
-    border-color: #633CFF;
-    box-shadow: 0 0 0 4px rgba(99, 60, 255, 0.1);
+    border-color: #10B981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
 }
 
 .footer {
@@ -124,7 +128,7 @@
     padding: 11px 27px;
     border: none;
     border-radius: 8px;
-    background-color: #633CFF;
+    background-color: #10B981;
     color: #ffffff;
     font-size: 16px;
     font-weight: 600;
@@ -133,5 +137,61 @@
 }
 
 .saveButton:hover {
-    background-color: #BEADFF;
+    background-color: #6EE7B7;
+}
+
+@media (max-width: 1024px) {
+    .wrapper {
+        padding: 24px 16px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    .pictureLabel {
+        flex: 0 0 160px;
+    }
+
+    .fieldLabel {
+        flex: 0 0 160px;
+    }
+}
+
+@media (max-width: 768px) {
+    .pictureSection {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pictureLabel {
+        flex: none;
+    }
+
+    .pictureUpload {
+        width: 100%;
+        height: 160px;
+    }
+
+    .pictureHint {
+        flex: none;
+    }
+
+    .fieldRow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .fieldLabel {
+        flex: none;
+    }
+
+    .fieldInput {
+        width: 100%;
+    }
+
+    .saveButton {
+        width: 100%;
+    }
 }

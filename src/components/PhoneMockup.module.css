@@ -11,8 +11,52 @@
     align-self: flex-start;
 }
 
-.wrapper img {
+.avatar {
+    position: absolute;
+    top: 88px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 96px;
+    min-width: 96px;
+    min-height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+    .wrapper {
+        display: none;
+    }
+}
+
+.mockupImage {
     width: 307px;
+}
+
+.profileName {
+    position: absolute;
+    top: 208px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    font-weight: 700;
+    color: #333333;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.profileEmail {
+    position: absolute;
+    top: 237px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: #737373;
+    white-space: nowrap;
+    text-align: center;
 }
 
 .links {
