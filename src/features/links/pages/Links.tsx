@@ -30,8 +30,6 @@ export const Links = () => {
                 <button className={styles.saveButton} onClick={() => {
                     setHasSubmitted(true)
                     if (!validateLinks(links)) return
-                    // linksSave(links)
-                    localStorage.setItem('links', JSON.stringify(links))
                     showToast()
                 }}>Save</button>
                 {visible && <div className={toastStyles.toast}>Liens sauvegardés</div>}

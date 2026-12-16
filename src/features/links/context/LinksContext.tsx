@@ -1,5 +1,5 @@
 import type { LinkDraft } from "../types/links.types"
-import { createContext, useEffect, useReducer } from "react"
+import { createContext, useEffect, useReducer, useRef } from "react"
 
 type Action =
     | { type: 'ADD_LINK'; payload: LinkDraft }
@@ -32,6 +32,7 @@ export const linksReducer = (state: LinkDraft[], action: Action) => {
 export const LinksProvider = ({ children }: { children: React.ReactNode }) => {
 
     const [links, dispatch] = useReducer(linksReducer, [])
+    const isFirstRender = useRef(true)
 
     const addLink = () => {
         dispatch({ type: 'ADD_LINK', payload: { id: Date.now(), platform: '', url: '' } })
@@ -54,9 +55,13 @@ export const LinksProvider = ({ children }: { children: React.ReactNode }) => {
     }, [])
     
 
-    useEffect(()=> {
-         localStorage.setItem('links', JSON.stringify(links))
-    },[links])
+    useEffect(() => {
+        if (isFirstRender.current) {
+            isFirstRender.current = false
+            return
+        }
+        localStorage.setItem('links', JSON.stringify(links))
+    }, [links])
 
     return (
         <LinksContext.Provider value={{ links, addLink, removeLink, updateLink }}>
