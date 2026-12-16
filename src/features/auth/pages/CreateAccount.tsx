@@ -5,7 +5,7 @@ export const CreateAccount = () => {
     const { handleRegister } = useAuth()
     return (
         <div className="wrapper">
-            <h1>Logo</h1>
+            <h1>Swivly</h1>
             <RegisterForm handleRegister={handleRegister} />
         </div>
     )

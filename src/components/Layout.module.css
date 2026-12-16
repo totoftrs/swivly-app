@@ -1,7 +1,18 @@
 .wrapper {
     min-height: 100vh;
     background-color: #FAFAFA;
-    padding: 24px;
+}
+
+.navbarWrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 24px;
+    background-color: #FAFAFA;
+}
+
+.body {
+    padding: 24px 24px 24px;
 }
 
 .content {
@@ -11,7 +22,11 @@
 }
 
 @media (max-width: 1024px) {
-    .wrapper {
-        padding: 16px;
+    .navbarWrapper {
+        padding: 0 16px;
+    }
+
+    .body {
+        padding: 0 16px 16px;
     }
 }

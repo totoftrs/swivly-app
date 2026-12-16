@@ -5,7 +5,7 @@ export const Login = () => {
     const {handleLogin} = useAuth()
     return (
         <div className="wrapper">
-            <h1>Logo</h1>
+            <h1>Swivly</h1>
             <LoginForm handleLogin={handleLogin}/>
         </div>
     )

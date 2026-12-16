@@ -6,10 +6,14 @@ import styles from './Layout.module.css'
 export const Layout = () => {
     return (
         <div className={styles.wrapper}>
-            <Navbar />
-            <div className={styles.content}>
-                <PhoneMockup />
-                <Outlet />
+            <div className={styles.navbarWrapper}>
+                <Navbar />
+            </div>
+            <div className={styles.body}>
+                <div className={styles.content}>
+                    <PhoneMockup />
+                    <Outlet />
+                </div>
             </div>
         </div>
     )

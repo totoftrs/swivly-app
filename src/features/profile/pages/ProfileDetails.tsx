@@ -1,14 +1,16 @@
 import styles from './ProfileDetails.module.css'
+import toastStyles from '../../../hooks/Toast.module.css'
 import uploadIcon from '../../../assets/images/icon-upload-image.svg'
 import { useContext } from 'react'
 import { ProfileContext } from '../context/ProfileContext'
+import { useToast } from '../../../hooks/useToast'
 
 export const ProfileDetails = () => {
+    const {visible, showToast} = useToast()
     const context = useContext(ProfileContext)
     if (!context) return null
     const { profile, dispatch } = context
 
-    // console.log('img', profile.avatarUrl)
     return (
         <div className={styles.wrapper}>
             <div className={styles.content}>
@@ -57,7 +59,9 @@ export const ProfileDetails = () => {
             <div className={styles.footer}>
                 <button className={styles.saveButton} onClick={() => {
                     localStorage.setItem('profile', JSON.stringify(profile))
+                    showToast()
                 }}>Save</button>
+                {visible && <div className={toastStyles.toast}>Profil sauvegardé</div>}
             </div>
         </div>
     )
